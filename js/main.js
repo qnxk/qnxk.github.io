@@ -97,3 +97,18 @@ document.querySelectorAll('.video[data-src]').forEach(function (card) {
     }
   });
 });
+
+
+/* ---------- contact: click "discord" to show the nick (and copy it) ---------- */
+(function () {
+  var button = document.getElementById('discord');
+  if (!button) return;
+  var label = button.querySelector('span');
+
+  button.addEventListener('click', function (e) {
+    e.preventDefault();
+    label.textContent = button.dataset.nick;
+    button.classList.add('shown');
+    if (navigator.clipboard) navigator.clipboard.writeText(button.dataset.nick).catch(function () {});
+  });
+})();
