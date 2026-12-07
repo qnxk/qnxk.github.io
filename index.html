@@ -1,215 +1,210 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>QNXK / PICK0UT</title>
-<meta name="description" content="Character art, pixel art and game trailers by QNXK (PICK0UT). Commissions open.">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;700&family=Space+Mono&display=swap" rel="stylesheet">
-<style>
-:root{--p:#ecebe6;--k:#111;--a:#8a8a85;--g:#c9c8c1;color-scheme:light;box-sizing:border-box}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-html,body{margin:0;background:var(--p);color:var(--k);font-family:"Space Mono","Courier New",monospace;font-size:13px;line-height:1.55}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 -.1'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
-.m{font-size:10px;letter-spacing:.16em;text-transform:uppercase}
-.o{font-family:Oswald,Arial,sans-serif}
-.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
-.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:calc(14px + env(safe-area-inset-top,0px)) 0 12px;border-bottom:2px solid var(--k)}
-.bar nav{display:flex;gap:16px}
-.bar a{color:var(--k);text-decoration:none}
-.bar a:hover{color:var(--a)}
-.hero{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:28px;padding:34px 0 26px;align-items:start}
-.big{position:relative}
-.big h1{margin:0;font-weight:700;font-size:clamp(110px,22vw,250px);line-height:.78;letter-spacing:-.02em;text-transform:uppercase}
-.big h1 span{display:block;color:transparent;-webkit-text-stroke:2px var(--k);margin-left:.12em}
-.big .pk{display:inline-block;margin-top:22px;background:var(--k);color:#fff;padding:3px 12px;font-weight:700}
-.big .vt{position:absolute;left:-14px;top:0;writing-mode:vertical-rl;transform:rotate(180deg);opacity:.7}
-.av{position:relative;width:min(100%,210px);aspect-ratio:1/1;margin:56px 0 52px 26px}
-.av .pic{position:absolute;inset:0;background:linear-gradient(160deg,#cfcec7,#8d8c85);display:grid;place-items:center;text-align:center;color:#444;box-shadow:12px 14px 0 rgba(0,0,0,.14)}
-.av .sel{position:absolute;inset:-12px;background:
- linear-gradient(90deg,var(--k) 50%,transparent 0) top/10px 2px repeat-x,
- linear-gradient(90deg,var(--k) 50%,transparent 0) bottom/10px 2px repeat-x,
- linear-gradient(var(--k) 50%,transparent 0) left/2px 10px repeat-y,
- linear-gradient(var(--k) 50%,transparent 0) right/2px 10px repeat-y;animation:ants 1s linear infinite}
-@keyframes ants{to{background-position:10px 0,-10px 100%,0 -10px,100% 10px}}
-@media (prefers-reduced-motion:reduce){.av .sel{animation:none}}
-.av i{position:absolute;width:16px;height:16px;border:0 solid var(--a)}
-.av i:nth-of-type(1){left:-24px;top:-24px;border-width:3px 0 0 3px}.av i:nth-of-type(2){right:-24px;top:-24px;border-width:3px 3px 0 0}
-.av i:nth-of-type(3){left:-24px;bottom:-24px;border-width:0 0 3px 3px}.av i:nth-of-type(4){right:-24px;bottom:-24px;border-width:0 3px 3px 0}
-.av .lb{position:absolute;left:-12px;bottom:-40px;background:var(--k);color:#fff;padding:2px 10px}
-.stage{position:relative;width:100%;max-width:440px;justify-self:center;aspect-ratio:9/15;background:#f7f7f5;border:2px solid var(--k);overflow:hidden;box-shadow:10px 12px 0 rgba(0,0,0,.16)}
-.stage .b1{position:absolute;left:0;right:0;top:30%;height:26%;background:#dcdcd8}
-.stage .b2{position:absolute;left:0;right:0;top:72%;height:11%;background:var(--k)}
-.stage .sh{position:absolute;left:44%;top:10%;width:46%;height:78%;background:rgba(0,0,0,.1);filter:blur(4px);border-radius:45% 45% 8% 8%}
-.stage .fig{position:absolute;left:14%;right:24%;top:7%;bottom:14%;border:1px dashed #555;display:grid;place-items:center;text-align:center;color:#444;background:rgba(255,255,255,.4);z-index:2;padding:8px}
-.stage .gl{position:absolute;left:8%;right:8%;bottom:11.5%;height:2px;background:var(--k);z-index:3}
-.stage .no{position:absolute;left:14px;bottom:10px;z-index:4;font-size:64px;font-weight:300;line-height:.9}
-.stage .no sup{font-size:.28em;font-weight:500;vertical-align:top;margin-left:4px}
-.stage .tg{position:absolute;right:12px;top:10px;z-index:4}
-.stage .vt2{position:absolute;right:8px;bottom:12px;writing-mode:vertical-rl;transform:rotate(180deg);z-index:4;opacity:.7}
-.strip{background:var(--k);padding:16px 0;margin:26px 0;position:relative}
-.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,var(--p) 0 10px,transparent 10px 20px)}
-.strip::before{top:4px}.strip::after{bottom:4px}
-.fr{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:12px 22px;max-width:1000px;margin:auto}
-.f{position:relative;aspect-ratio:1/1;background:linear-gradient(135deg,#55544f,#2d2c29);display:grid;place-items:center;color:#9d9c95;text-align:center;font-size:9px}
-.f b{position:absolute;left:4px;top:2px;color:var(--a);font-size:10px}
-.f.pick::after{content:"";position:absolute;inset:-5px;border:3px solid #f2f2ef;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;transform:rotate(-4deg)}
-.sec{padding:34px 0 6px}
-.h{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--k);margin-bottom:20px}
-.h b{font-size:44px;font-weight:700;text-transform:uppercase;line-height:1}
-.h b em{font-style:normal;color:var(--a)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.c{background:var(--k);color:#f0efe9;padding:18px;position:relative;transform:rotate(-.8deg);box-shadow:6px 7px 0 rgba(0,0,0,.18)}
-.c:nth-child(2){transform:rotate(.7deg)}.c:nth-child(3){transform:rotate(-.4deg)}
-.c .n{font-size:68px;font-weight:300;line-height:.9;color:var(--a)}
-.c h3{margin:6px 0 2px;font-size:26px;font-weight:500;letter-spacing:.1em}
-.c p{margin:0;opacity:.8}
-.rc{background:#fbfaf6;border:1px solid var(--g);padding:20px 24px;max-width:520px;box-shadow:6px 8px 0 rgba(0,0,0,.12);position:relative}
-.rc::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(-45deg,transparent 6px,#fbfaf6 0) 0 0/12px 8px,linear-gradient(45deg,transparent 6px,#fbfaf6 0) 0 0/12px 8px}
-.rc table{width:100%;border-collapse:collapse}
-.rc td{padding:7px 0;border-bottom:1px dashed #888}
-.rc td:last-child{text-align:right;font-weight:700}
-.code{height:34px;margin-top:14px;background:repeating-linear-gradient(90deg,var(--k) 0 2px,transparent 2px 4px,var(--k) 4px 5px,transparent 5px 9px)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.vid{aspect-ratio:16/9;background:var(--k);color:#999;display:grid;place-items:center;box-shadow:6px 7px 0 var(--a)}
-.btn{display:inline-block;margin:0 10px 10px 0;padding:10px 24px;background:var(--k);color:#fff;text-decoration:none}
-.btn:hover{background:#555;color:#fff}
-footer{margin-top:50px;border-top:2px solid var(--k);padding:12px 0 30px;display:flex;justify-content:space-between}
-@media(max-width:720px){.hero{grid-template-columns:1fr;gap:56px}.fr{grid-template-columns:repeat(3,1fr)}.cards,.two{grid-template-columns:1fr}.big .vt{display:none}}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QNXK / PICK0UT</title>
+  <meta name="claude:search" content="Portfolio site of QNXK (PICK0UT): character art, pixel art and game trailer editing. Monochrome dossier-style layout with scattered photo cards, a swipeable gallery and embedded videos.">
+  <meta name="description" content="Character art, pixel art and game trailers by QNXK (PICK0UT). Commissions open.">
+  <link rel="icon" href="img/avatar.png">
 
-.pf{padding-top:40px}
-.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.flt button{font:inherit;letter-spacing:.16em;text-transform:uppercase;background:transparent;color:var(--k);border:2px solid var(--k);padding:8px 18px;cursor:pointer}
-.flt button.on,.flt button:hover{background:var(--k);color:#fff}
-.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.t{position:relative;padding:0;border:0;background:var(--k);aspect-ratio:1/1;overflow:hidden;cursor:pointer;box-shadow:5px 6px 0 rgba(0,0,0,.16);font:inherit}
-.t img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transition:filter .25s,transform .25s}
-.t:hover img,.t:focus-visible img{filter:none;transform:scale(1.05)}
-.t:focus-visible{outline:3px solid var(--k);outline-offset:3px}
-.tn{position:absolute;left:6px;top:5px;color:#fff;background:var(--k);padding:1px 6px}
-.tc{position:absolute;right:6px;bottom:5px;color:var(--k);background:#f2f2ef;padding:1px 6px}
-.pl{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(17,17,17,.75);border:2px solid #fff}
-.pl::after{content:"";position:absolute;left:18px;top:13px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
-.t.hide{display:none}
-.lb2{position:fixed;inset:0;z-index:100;background:rgba(17,17,17,.94);display:flex;align-items:center;justify-content:center;padding:56px 14px 20px}
-.lb2[hidden]{display:none}
-.lb2 figure{margin:0;max-width:960px;width:100%;color:#f2f2ef;text-align:center}
-.lb2 img{max-width:100%;max-height:72vh;display:block;margin:0 auto;background:#000}
-.lb2 figcaption{margin-top:12px;display:flex;flex-direction:column;gap:6px;align-items:center}
-.lb2 figcaption b{font-size:26px;font-weight:500;letter-spacing:.1em}
-.lb2 .x{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top,0px));background:#f2f2ef;color:var(--k);border:0;padding:8px 16px;cursor:pointer;font-family:inherit}
-.lb2 .a{position:absolute;left:12px;top:50%;width:46px;height:46px;border:2px solid #f2f2ef;background:rgba(17,17,17,.6);color:#fff;font-size:20px;cursor:pointer}
-.lb2 .a.r{left:auto;right:12px}
-.lb2 .btn{background:#f2f2ef;color:var(--k);margin:6px 0 0}
-@media(max-width:720px){.pg{grid-template-columns:repeat(2,1fr)}}
-
-.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.v{display:block;color:var(--k);text-decoration:none;background:#f7f7f5;box-shadow:5px 6px 0 rgba(0,0,0,.16)}
-.v.vf{grid-column:1/-1}
-.vimg{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--k)}
-.vimg img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .25s,transform .25s}
-.v:hover img,.v:focus-visible img{filter:none;transform:scale(1.04)}
-.v:focus-visible{outline:3px solid var(--k);outline-offset:3px}
-.vf .pl{width:70px;height:70px;margin:-35px 0 0 -35px}
-.vf .pl::after{left:28px;top:20px;border-left-width:22px;border-top-width:15px;border-bottom-width:15px}
-.dur{position:absolute;right:8px;bottom:8px;background:var(--k);color:#fff;padding:1px 7px}
-.vi{padding:10px 14px 14px;display:flex;flex-direction:column;gap:2px}
-.vi b{font-size:22px;font-weight:500;letter-spacing:.08em}
-.vf .vi b{font-size:30px}
-@media(max-width:720px){.vgrid{grid-template-columns:1fr}}
-
-.pic,.fig{position:relative}
-.pic img,.fig img{position:absolute;inset:0;width:100%;height:100%}
-.pic img{object-fit:cover}
-.fig img{object-fit:contain;object-position:bottom}
-.pic.ok,.fig.ok{font-size:0;border-color:transparent!important;background:none}
-.pic.ok{background:#000}
-
-.car{position:relative;background:var(--k);box-shadow:6px 8px 0 rgba(0,0,0,.16)}
-.trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.trk::-webkit-scrollbar{display:none}
-.trk[hidden]{display:none}
-.sl{flex:0 0 100%;scroll-snap-align:center;height:min(78vh,720px);display:flex;align-items:center;justify-content:center;padding:14px}
-.sl img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
-.ar{position:absolute;left:10px;top:50%;margin-top:-23px;z-index:3;width:46px;height:46px;border:2px solid #f2f2ef;background:rgba(17,17,17,.7);color:#fff;font-size:20px;cursor:pointer}
-.ar.r{left:auto;right:10px}
-.ar:hover{background:#f2f2ef;color:var(--k)}
-@media(max-width:720px){.sl{height:68vh;padding:8px}.ar{width:38px;height:38px;margin-top:-19px}}
-.vi span{display:none}
-.fl{position:absolute;left:8px;top:8px;z-index:2;background:#f2f2ef;color:var(--k);border:2px solid var(--k);padding:2px 9px;letter-spacing:.14em;font-size:10px;text-transform:uppercase;font-weight:700;animation:blink 1.1s steps(2,jump-none) infinite}
-.fl::before{content:"\26A0\FE0E  "}
-.flw{display:inline-block;margin:0 0 14px;background:var(--k);color:#fff;padding:6px 14px;letter-spacing:.16em;text-transform:uppercase}
-@keyframes blink{50%{background:var(--k);color:#f2f2ef}}
-@media (prefers-reduced-motion:reduce){.fl{animation:none}}
-</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@400;700&family=Oswald:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 <div class="wrap">
-<div class="bar m"><span>qnxk / pick0ut · contact sheet</span><nav><a href="#work">work</a><a href="#video">video</a><a href="#prices">prices</a><a href="#contact">contact</a></nav></div>
 
-<div class="hero">
-<div class="lc">
-<div class="big"><div class="vt m">selected works · 2026</div><h1 class="o">QNX<span>K</span></h1><div class="pk m">pick0ut · commissions open</div></div>
-<div class="av"><div class="sel"></div><i></i><i></i><i></i><i></i><div class="pic m">[ avatar<br>512×512 ]<img src="img/avatar.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><div class="lb m">01 · picked</div></div>
-</div>
-<div class="stage"><div class="b1"></div><div class="b2"></div><div class="sh"></div><div class="fig m">[ full-body character<br>standing, PNG with<br>transparent bg<br>1200×2000 ]<img src="img/fullbody.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><div class="gl"></div><div class="tg m">full body</div><div class="no o">01<sup class="m">/03</sup></div><div class="vt2 m">qnxk · pick0ut</div></div>
-</div>
+  <!-- ===== top bar ===== -->
+  <div class="topbar label">
+    <span class="brand"><img src="img/avatar.png" alt="">QNXK / PICK0UT</span>
+    <nav>
+      <a href="#work">work</a>
+      <a href="#video">video</a>
+      <a href="#prices">prices</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+
+  <!-- ===== hero: two-page spread ===== -->
+  <header class="spread">
+
+    <!-- left page -->
+    <div class="page-left">
+      <div class="dark tag">
+        <strong>QNXK</strong>
+        <span>PICK0UT<br>ART / PIXEL / VIDEO<br>2026<br>STATUS: OPEN</span>
+        <i class="barcode"></i>
+      </div>
+
+      <div class="cards">
+        <div class="card"><img src="img/d-01.jpg" alt=""></div>
+        <div class="card"><img src="img/d-03.jpg" alt=""></div>
+        <div class="card"><img src="img/d-04.jpg" alt=""></div>
+        <div class="card"><img src="img/d-06.jpg" alt=""></div>
+        <div class="card"><img src="img/d-02.jpg" alt=""></div>
+        <div class="card"><img src="img/d-07.jpg" alt=""></div>
+      </div>
+
+      <div class="dark sheet-back"></div>
+      <div class="dark sheet">
+        <h2 class="label">QNXK / PICK0UT</h2>
+        <p class="serif"><mark>キャラクターアート</mark>、ピクセルアート、ゲームトレーラーの映像編集を承っています。依頼受付中。</p>
+        <p>
+          Character art, pixel art and game trailer editing. Commissions are open.
+          Details below: <a href="#work">work</a> · <a href="#video">video</a> ·
+          <a href="#prices">prices</a> · <a href="#contact">contact</a>.
+        </p>
+        <p class="label sign">— qnxk</p>
+      </div>
+    </div>
+
+    <!-- right page: stage for the full-body character -->
+    <div class="page-right">
+      <i class="barcode top"></i>
+      <i class="barcode bottom"></i>
+      <div class="band upper"></div>
+      <div class="band lower"></div>
+
+      <!-- put a transparent PNG at img/fullbody.png and it shows up here -->
+      <img class="fullbody" src="img/fullbody.png" alt="" onerror="this.remove()">
+
+      <div class="logo"><strong>QNXK</strong><span>PICK0UT</span></div>
+      <div class="side-text">profile of qnxk / pick0ut</div>
+      <div class="counter">01<small>/01</small><em>(QNXK'S WORKS)</em></div>
+    </div>
+
+  </header>
+
+
+  <!-- ===== 02 portfolio ===== -->
+  <section class="section" id="work">
+    <div class="title">
+      <span class="num">02<small>/04</small></span>
+      <h2>Portfolio</h2>
+      <span class="rule"></span>
+    </div>
+
+    <div class="gallery">
+      <div class="switch">
+        <button class="on" data-set="digital">Digital</button>
+        <button data-set="traditional">Traditional</button>
+        <span class="count label" id="count"></span>
+      </div>
+
+      <div class="carousel">
+        <button class="arrow" id="prev" aria-label="previous">&larr;</button>
+        <button class="arrow next" id="next" aria-label="next">&rarr;</button>
+
+        <div class="track" data-set="digital">
+          <div class="slide"><img loading="lazy" src="img/d-01.jpg?v=4" alt=""></div>
+          <div class="slide"><img loading="lazy" src="img/d-02.jpg?v=4" alt=""></div>
+          <div class="slide"><img loading="lazy" src="img/d-03.jpg?v=4" alt=""></div>
+          <div class="slide"><img loading="lazy" src="img/d-04.jpg?v=4" alt=""></div>
+          <div class="slide"><img loading="lazy" src="img/d-05.jpg?v=4" alt=""></div>
+          <div class="slide"><img loading="lazy" src="img/d-06.jpg?v=4" alt=""></div>
+          <div class="slide"><img loading="lazy" src="img/d-07.jpg?v=4" alt=""></div>
+          <div class="slide"><img loading="lazy" src="img/d-08.jpg?v=4" alt=""></div>
+          <div class="slide"><img loading="lazy" src="img/d-09.jpg?v=4" alt=""></div>
+        </div>
+
+        <div class="track" data-set="traditional" hidden>
+          <div class="slide"><img loading="lazy" src="img/t-01.jpg?v=4" alt=""></div>
+          <div class="slide"><img loading="lazy" src="img/t-02.jpg?v=4" alt=""></div>
+          <div class="slide"><img loading="lazy" src="img/t-03.jpg?v=4" alt=""></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== 03 video ===== -->
+  <section class="section" id="video">
+    <div class="title">
+      <span class="num">03<small>/04</small></span>
+      <h2>Video</h2>
+      <span class="rule"></span>
+    </div>
+
+    <div class="warning label">&#9888;&#xFE0E; flashing lights!! &middot; photosensitivity warning</div>
+
+    <div class="video-grid">
+      <div class="video main" data-src="video/holy-blood-teaser.mp4" role="button" tabindex="0">
+        <div class="frame">
+          <img loading="lazy" src="img/work-10.jpg" alt="[UN]HOLY BLOOD teaser">
+          <span class="play"></span>
+          <span class="flash label">flashing lights!!</span>
+          <span class="duration label">1:07</span>
+        </div>
+      </div>
+
+      <div class="video" data-src="video/holy-blood-3-5.mp4" role="button" tabindex="0">
+        <div class="frame">
+          <img loading="lazy" src="img/work-09.jpg" alt="[UN]HOLY BLOOD 3.5">
+          <span class="play"></span>
+          <span class="flash label">flashing lights!!</span>
+          <span class="duration label">1:59</span>
+        </div>
+      </div>
+
+      <div class="video" data-src="video/visual-record-3-0.mp4" role="button" tabindex="0">
+        <div class="frame">
+          <img loading="lazy" src="img/work-11.jpg" alt="3.0 visual record">
+          <span class="play"></span>
+          <span class="flash label">flashing lights!!</span>
+          <span class="duration label">0:44</span>
+        </div>
+      </div>
+
+      <div class="video" data-src="video/green-hat-loop.mp4" role="button" tabindex="0">
+        <div class="frame">
+          <img loading="lazy" src="img/work-12.jpg" alt="Green hat loop">
+          <span class="play"></span>
+          <span class="flash label">flashing lights!!</span>
+          <span class="duration label">0:18</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== 04 prices ===== -->
+  <section class="section" id="prices">
+    <div class="title">
+      <span class="num">04<small>/04</small></span>
+      <h2>Prices</h2>
+      <span class="rule"></span>
+    </div>
+
+    <div class="dark prices">
+      <div class="row"><span>Art: bust / half / full</span><b>$XX / $XX / $XX</b></div>
+      <div class="row"><span>Pixel item or icon</span><b>from $XX</b></div>
+      <div class="row"><span>Pixel animation</span><b>from $XX</b></div>
+      <div class="row"><span>Short video (1 min)</span><b>$XX</b></div>
+      <div class="row"><span>Game trailer + VFX</span><b>from $XX</b></div>
+      <p class="note label">50% upfront · 2 free revisions</p>
+    </div>
+  </section>
+
+
+  <!-- ===== contact ===== -->
+  <section class="section" id="contact">
+    <div class="title">
+      <h2>Contact</h2>
+      <span class="rule"></span>
+    </div>
+
+    <a class="button label" href="#contact">discord</a>
+
+    <footer class="footer label">
+      <span>qnxk</span>
+      <span>pick0ut</span>
+    </footer>
+  </section>
+
 </div>
 
-<div class="wrap pf" id="work">
-<div class="h o"><b>Portfolio<em>.</em></b><span class="m" id="cnt"></span></div>
-<div class="flt m"><button data-set="digital" class="on">Digital</button><button data-set="traditional">Traditional</button></div>
-<div class="car"><button class="ar m" id="cp" aria-label="previous">&larr;</button><button class="ar r m" id="cn" aria-label="next">&rarr;</button>
-<div class="trk" data-set="digital"><div class="sl"><img loading="lazy" src="img/d-01.jpg?v=3" alt=""></div><div class="sl"><img loading="lazy" src="img/d-02.jpg?v=3" alt=""></div><div class="sl"><img loading="lazy" src="img/d-03.jpg?v=3" alt=""></div><div class="sl"><img loading="lazy" src="img/d-04.jpg?v=3" alt=""></div><div class="sl"><img loading="lazy" src="img/d-05.jpg?v=3" alt=""></div><div class="sl"><img loading="lazy" src="img/d-06.jpg?v=3" alt=""></div><div class="sl"><img loading="lazy" src="img/d-07.jpg?v=3" alt=""></div><div class="sl"><img loading="lazy" src="img/d-08.jpg?v=3" alt=""></div><div class="sl"><img loading="lazy" src="img/d-09.jpg?v=3" alt=""></div></div>
-<div class="trk" data-set="traditional" hidden><div class="sl"><img loading="lazy" src="img/t-01.jpg?v=3" alt=""></div><div class="sl"><img loading="lazy" src="img/t-02.jpg?v=3" alt=""></div><div class="sl"><img loading="lazy" src="img/t-03.jpg?v=3" alt=""></div></div>
-</div>
-</div>
-
-<div class="wrap" id="video" style="padding-top:40px">
-<div class="h o"><b>Video<em>.</em></b><span class="m">trailers · vfx · showcases</span></div>
-<div class="flw m">&#9888;&#xFE0E; flashing lights!! &middot; photosensitivity warning</div>
-<div class="vgrid">
-<div class="v vf" data-src="video/holy-blood-teaser.mp4" role="button" tabindex="0"><div class="vimg"><img loading="lazy" src="img/work-10.jpg" alt="[UN]HOLY BLOOD teaser"><span class="pl"></span><span class="fl m">flashing lights!!</span><span class="dur m">1:07</span></div></div>
-<div class="v " data-src="video/holy-blood-3-5.mp4" role="button" tabindex="0"><div class="vimg"><img loading="lazy" src="img/work-09.jpg" alt="[UN]HOLY BLOOD 3.5"><span class="pl"></span><span class="fl m">flashing lights!!</span><span class="dur m">1:59</span></div></div>
-<div class="v " data-src="video/visual-record-3-0.mp4" role="button" tabindex="0"><div class="vimg"><img loading="lazy" src="img/work-11.jpg" alt="3.0 visual record"><span class="pl"></span><span class="fl m">flashing lights!!</span><span class="dur m">0:44</span></div></div>
-<div class="v " data-src="video/green-hat-loop.mp4" role="button" tabindex="0"><div class="vimg"><img loading="lazy" src="img/work-12.jpg" alt="Green hat loop"><span class="pl"></span><span class="fl m">flashing lights!!</span><span class="dur m">0:18</span></div></div>
-</div>
-</div>
-
-<div class="wrap">
-<div class="sec" id="prices">
-<div><div class="h o"><b>Prices<em>.</em></b></div>
-<div class="rc"><table>
-<tr><td>Art: bust / half / full</td><td>$XX / $XX / $XX</td></tr>
-<tr><td>Pixel item or icon</td><td>from $XX</td></tr>
-<tr><td>Pixel animation</td><td>from $XX</td></tr>
-<tr><td>Short video (1 min)</td><td>$XX</td></tr>
-<tr><td>Game trailer + VFX</td><td>from $XX</td></tr>
-</table><div class="m" style="margin-top:10px;opacity:.7">50% upfront · 2 free revisions</div><div class="code"></div></div></div>
-</div>
-
-<div class="sec" id="contact"><div class="h o"><b>Contact<em>.</em></b><span class="m">dm me</span></div>
-<a class="btn m" href="#contact">discord</a><a class="btn m" href="#contact">boosty</a></div>
-
-<footer class="m"><span>qnxk</span><span>pick0ut</span></footer>
-</div>
-
-<script>
-(function(){
-var btns=document.querySelectorAll('.flt button'),trks=document.querySelectorAll('.trk'),cnt=document.getElementById('cnt'),cur=document.querySelector('.trk:not([hidden])');
-function upd(){var n=cur.children.length,i=Math.round(cur.scrollLeft/cur.clientWidth)+1;cnt.textContent=String(i).padStart(2,'0')+' / '+String(n).padStart(2,'0');}
-btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
- trks.forEach(function(t){t.hidden=t.dataset.set!==b.dataset.set;if(!t.hidden){cur=t;t.scrollLeft=0}});upd();});});
-trks.forEach(function(t){t.addEventListener('scroll',function(){if(t===cur)upd()},{passive:true})});
-function go(d){var w=cur.clientWidth,max=cur.scrollWidth-w;if(d>0&&cur.scrollLeft>=max-2)cur.scrollTo({left:0,behavior:'smooth'});else if(d<0&&cur.scrollLeft<=2)cur.scrollTo({left:max,behavior:'smooth'});else cur.scrollBy({left:d*w,behavior:'smooth'});}
-document.getElementById('cp').onclick=function(){go(-1)};document.getElementById('cn').onclick=function(){go(1)};
-document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('video'))return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
-window.addEventListener('resize',upd);upd();
-})();
-</script>
-<script>
-document.querySelectorAll('.v[data-src]').forEach(function(c){function go(){var w=c.querySelector('.vimg');if(w.querySelector('video'))return;var p=w.querySelector('img'),v=document.createElement('video');v.src=c.dataset.src;v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='metadata';if(p)v.poster=p.src;v.style.cssText='width:100%;height:100%;display:block;background:#000';w.innerHTML='';w.appendChild(v);}c.addEventListener('click',go);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
-</script>
+<script src="js/main.js"></script>
 </body>
 </html>
