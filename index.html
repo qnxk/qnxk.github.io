@@ -161,12 +161,11 @@ footer{margin-top:50px;border-top:2px solid var(--k);padding:12px 0 30px;display
 <div class="wrap" id="video" style="padding-top:40px">
 <div class="h o"><b>Video<em>.</em></b><span class="m">trailers · vfx · showcases</span></div>
 <div class="vgrid">
-<a class="v vf" href="https://www.youtube.com/@BatrixStudio" target="_blank" rel="noopener"><div class="vimg"><img loading="lazy" src="img/work-09.jpg" alt="[UN]HOLY BLOOD 3.5"><span class="pl"></span><span class="dur m">1:59</span></div><div class="vi"><b class="o">[UN]HOLY BLOOD 3.5</b><span class="m">Release trailer: VFX, titles, pacing</span></div></a>
-<a class="v " href="https://www.youtube.com/@BatrixStudio" target="_blank" rel="noopener"><div class="vimg"><img loading="lazy" src="img/work-10.jpg" alt="[UN]HOLY BLOOD teaser"><span class="pl"></span><span class="dur m">1:07</span></div><div class="vi"><b class="o">[UN]HOLY BLOOD teaser</b><span class="m">Teaser cut with light and glitch</span></div></a>
-<a class="v " href="https://www.youtube.com/@BatrixStudio" target="_blank" rel="noopener"><div class="vimg"><img loading="lazy" src="img/work-11.jpg" alt="3.0 visual record"><span class="pl"></span><span class="dur m">0:44</span></div><div class="vi"><b class="o">3.0 visual record</b><span class="m">Showcase with effects</span></div></a>
-<a class="v " href="https://www.youtube.com/@BatrixStudio" target="_blank" rel="noopener"><div class="vimg"><img loading="lazy" src="img/work-12.jpg" alt="Green hat loop"><span class="pl"></span><span class="dur m">0:18</span></div><div class="vi"><b class="o">Green hat loop</b><span class="m">Motion graphics, QNXK/PICKOUT</span></div></a>
+<div class="v vf" data-src="video/holy-blood-3-5.mp4" role="button" tabindex="0"><div class="vimg"><img loading="lazy" src="img/work-09.jpg" alt="[UN]HOLY BLOOD 3.5"><span class="pl"></span><span class="dur m">1:59</span></div><div class="vi"><b class="o">[UN]HOLY BLOOD 3.5</b><span class="m">Release trailer: VFX, titles, pacing</span></div></div>
+<div class="v " data-src="video/holy-blood-teaser.mp4" role="button" tabindex="0"><div class="vimg"><img loading="lazy" src="img/work-10.jpg" alt="[UN]HOLY BLOOD teaser"><span class="pl"></span><span class="dur m">1:07</span></div><div class="vi"><b class="o">[UN]HOLY BLOOD teaser</b><span class="m">Teaser cut with light and glitch</span></div></div>
+<div class="v " data-src="video/visual-record-3-0.mp4" role="button" tabindex="0"><div class="vimg"><img loading="lazy" src="img/work-11.jpg" alt="3.0 visual record"><span class="pl"></span><span class="dur m">0:44</span></div><div class="vi"><b class="o">3.0 visual record</b><span class="m">Showcase with effects</span></div></div>
+<div class="v " data-src="video/green-hat-loop.mp4" role="button" tabindex="0"><div class="vimg"><img loading="lazy" src="img/work-12.jpg" alt="Green hat loop"><span class="pl"></span><span class="dur m">0:18</span></div><div class="vi"><b class="o">Green hat loop</b><span class="m">Motion graphics, QNXK/PICKOUT</span></div></div>
 </div>
-<a class="btn m" href="https://www.youtube.com/@BatrixStudio" target="_blank" rel="noopener" style="margin-top:16px">all videos on youtube</a>
 </div>
 
 <div class="wrap">
@@ -182,7 +181,7 @@ footer{margin-top:50px;border-top:2px solid var(--k);padding:12px 0 30px;display
 </div>
 
 <div class="sec" id="contact"><div class="h o"><b>Contact<em>.</em></b><span class="m">dm me</span></div>
-<a class="btn m" href="#contact">discord</a><a class="btn m" href="#contact">youtube</a><a class="btn m" href="#contact">boosty</a></div>
+<a class="btn m" href="#contact">discord</a><a class="btn m" href="#contact">boosty</a></div>
 
 <footer class="m"><span>qnxk</span><span>pick0ut</span></footer>
 </div>
@@ -209,6 +208,9 @@ lb.addEventListener('click',function(e){if(e.target===lb)close()});
 document.addEventListener('keydown',function(e){if(lb.hidden)return;
  if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
 })();
+</script>
+<script>
+document.querySelectorAll('.v[data-src]').forEach(function(c){function go(){var w=c.querySelector('.vimg');if(w.querySelector('video'))return;var p=w.querySelector('img'),v=document.createElement('video');v.src=c.dataset.src;v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='metadata';if(p)v.poster=p.src;v.style.cssText='width:100%;height:100%;display:block;background:#000';w.innerHTML='';w.appendChild(v);}c.addEventListener('click',go);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
 </script>
 </body>
 </html>
