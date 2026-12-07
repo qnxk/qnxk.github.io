@@ -541,12 +541,17 @@ body {
   text-decoration: none;
   box-shadow: 4px 8px 14px rgba(0, 0, 0, 0.33);
 }
+.button { min-width: 150px; text-align: center; }
 .button:hover { background: #fff; color: var(--ink); }
+/* hover: "discord" turns into the nick */
+.button[data-nick]:hover span { display: none; }
+.button[data-nick]:hover::after { content: attr(data-nick); }
 
 .footer {
   display: flex;
   justify-content: space-between;
-  margin-top: 60px;
+  max-width: 1144px;
+  margin: 60px auto 0;
   padding: 14px 0 30px;
   border-top: 1px solid var(--ink);
 }
