@@ -125,6 +125,19 @@ footer{margin-top:50px;border-top:2px solid var(--k);padding:12px 0 30px;display
 .fig img{object-fit:contain;object-position:bottom}
 .pic.ok,.fig.ok{font-size:0;border-color:transparent!important;background:none}
 .pic.ok{background:#000}
+
+.car{position:relative;background:var(--k);box-shadow:6px 8px 0 rgba(0,0,0,.16)}
+.trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.trk::-webkit-scrollbar{display:none}
+.trk[hidden]{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:center;height:min(78vh,720px);display:flex;align-items:center;justify-content:center;padding:14px}
+.sl img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.trk[data-set=pixel] .sl img{image-rendering:pixelated;width:auto;min-width:50%}
+.ar{position:absolute;left:10px;top:50%;margin-top:-23px;z-index:3;width:46px;height:46px;border:2px solid #f2f2ef;background:rgba(17,17,17,.7);color:#fff;font-size:20px;cursor:pointer}
+.ar.r{left:auto;right:10px}
+.ar:hover{background:#f2f2ef;color:var(--k)}
+@media(max-width:720px){.sl{height:68vh;padding:8px}.ar{width:38px;height:38px;margin-top:-19px}}
+.vi span{display:none}
 </style>
 </head>
 <body>
@@ -141,28 +154,20 @@ footer{margin-top:50px;border-top:2px solid var(--k);padding:12px 0 30px;display
 </div>
 
 <div class="wrap pf" id="work">
-<div class="h o"><b>Portfolio<em>.</em></b><span class="m" id="cnt">8 works</span></div>
-<div class="flt m"><button data-f="all" class="on">All</button><button data-f="art">Art</button><button data-f="pixel">Pixel</button></div>
-<div class="pg" id="pg">
-<button class="t" data-c="art" data-t="Omi" data-d="Character illustration, full colour"><img loading="lazy" src="img/work-01.jpg" alt="Omi"><span class="tn m">01</span><span class="tc m">art</span></button>
-<button class="t" data-c="art" data-t="Looping the room" data-d="Moody scene, three characters"><img loading="lazy" src="img/work-02.jpg" alt="Looping the room"><span class="tn m">02</span><span class="tc m">art</span></button>
-<button class="t" data-c="art" data-t="Halo" data-d="Atmospheric lighting and flame"><img loading="lazy" src="img/work-03.jpg" alt="Halo"><span class="tn m">03</span><span class="tc m">art</span></button>
-<button class="t" data-c="pixel" data-t="Fire armor" data-d="Armor icon with glow, elemental set"><img loading="lazy" src="img/work-04.jpg" alt="Fire armor"><span class="tn m">04</span><span class="tc m">pixel</span></button>
-<button class="t" data-c="pixel" data-t="Ice armor" data-d="Same set, ice variant"><img loading="lazy" src="img/work-05.jpg" alt="Ice armor"><span class="tn m">05</span><span class="tc m">pixel</span></button>
-<button class="t" data-c="pixel" data-t="Fire dagger" data-d="Weapon sprite with light effects"><img loading="lazy" src="img/work-06.jpg" alt="Fire dagger"><span class="tn m">06</span><span class="tc m">pixel</span></button>
-<button class="t" data-c="pixel" data-t="Twigbind" data-d="Weapon concept, pixel render"><img loading="lazy" src="img/work-07.jpg" alt="Twigbind"><span class="tn m">07</span><span class="tc m">pixel</span></button>
-<button class="t" data-c="pixel" data-t="Shield" data-d="Item icon with soft glow"><img loading="lazy" src="img/work-08.jpg" alt="Shield"><span class="tn m">08</span><span class="tc m">pixel</span></button>
+<div class="h o"><b>Portfolio<em>.</em></b><span class="m" id="cnt"></span></div>
+<div class="flt m"><button data-set="digital" class="on">Digital</button><button data-set="traditional">Traditional</button><button data-set="pixel">Pixel</button></div>
+<div class="car"><button class="ar m" id="cp" aria-label="previous">&larr;</button><button class="ar r m" id="cn" aria-label="next">&rarr;</button>
+<div class="trk" data-set="digital"><div class="sl"><img loading="lazy" src="img/d-01.jpg" alt=""></div><div class="sl"><img loading="lazy" src="img/d-02.jpg" alt=""></div><div class="sl"><img loading="lazy" src="img/d-03.jpg" alt=""></div><div class="sl"><img loading="lazy" src="img/d-04.jpg" alt=""></div><div class="sl"><img loading="lazy" src="img/d-05.jpg" alt=""></div><div class="sl"><img loading="lazy" src="img/d-06.jpg" alt=""></div><div class="sl"><img loading="lazy" src="img/d-07.jpg" alt=""></div><div class="sl"><img loading="lazy" src="img/d-08.jpg" alt=""></div><div class="sl"><img loading="lazy" src="img/d-09.jpg" alt=""></div></div>
+<div class="trk" data-set="traditional" hidden><div class="sl"><img loading="lazy" src="img/t-01.jpg" alt=""></div><div class="sl"><img loading="lazy" src="img/t-02.jpg" alt=""></div><div class="sl"><img loading="lazy" src="img/t-03.jpg" alt=""></div></div>
+<div class="trk" data-set="pixel" hidden><div class="sl"><img loading="lazy" src="img/work-04.jpg" alt=""></div><div class="sl"><img loading="lazy" src="img/work-05.jpg" alt=""></div><div class="sl"><img loading="lazy" src="img/work-06.jpg" alt=""></div><div class="sl"><img loading="lazy" src="img/work-07.jpg" alt=""></div><div class="sl"><img loading="lazy" src="img/work-08.jpg" alt=""></div><div class="sl"><img loading="lazy" src="img/p-09.jpg" alt=""></div></div>
 </div>
-<p class="m" style="opacity:.6;margin:10px 0 0">Tap any work to open it larger</p>
 </div>
-<div class="lb2" id="lb" hidden><button class="x m" id="lx">close</button><button class="a m" id="lp">&larr;</button><button class="a r m" id="ln">&rarr;</button>
-<figure><img id="li" alt=""><figcaption><b class="o" id="lt"></b><span class="m" id="ld"></span><a class="btn m" id="ll" href="#" target="_blank" rel="noopener" hidden>watch video</a></figcaption></figure></div>
 
 <div class="wrap" id="video" style="padding-top:40px">
 <div class="h o"><b>Video<em>.</em></b><span class="m">trailers · vfx · showcases</span></div>
 <div class="vgrid">
-<div class="v vf" data-src="video/holy-blood-3-5.mp4" role="button" tabindex="0"><div class="vimg"><img loading="lazy" src="img/work-09.jpg" alt="[UN]HOLY BLOOD 3.5"><span class="pl"></span><span class="dur m">1:59</span></div><div class="vi"><b class="o">[UN]HOLY BLOOD 3.5</b><span class="m">Release trailer: VFX, titles, pacing</span></div></div>
-<div class="v " data-src="video/holy-blood-teaser.mp4" role="button" tabindex="0"><div class="vimg"><img loading="lazy" src="img/work-10.jpg" alt="[UN]HOLY BLOOD teaser"><span class="pl"></span><span class="dur m">1:07</span></div><div class="vi"><b class="o">[UN]HOLY BLOOD teaser</b><span class="m">Teaser cut with light and glitch</span></div></div>
+<div class="v vf" data-src="video/holy-blood-teaser.mp4" role="button" tabindex="0"><div class="vimg"><img loading="lazy" src="img/work-10.jpg" alt="[UN]HOLY BLOOD teaser"><span class="pl"></span><span class="dur m">1:07</span></div><div class="vi"><b class="o">[UN]HOLY BLOOD teaser</b><span class="m">Teaser cut with light and glitch</span></div></div>
+<div class="v " data-src="video/holy-blood-3-5.mp4" role="button" tabindex="0"><div class="vimg"><img loading="lazy" src="img/work-09.jpg" alt="[UN]HOLY BLOOD 3.5"><span class="pl"></span><span class="dur m">1:59</span></div><div class="vi"><b class="o">[UN]HOLY BLOOD 3.5</b><span class="m">Release trailer: VFX, titles, pacing</span></div></div>
 <div class="v " data-src="video/visual-record-3-0.mp4" role="button" tabindex="0"><div class="vimg"><img loading="lazy" src="img/work-11.jpg" alt="3.0 visual record"><span class="pl"></span><span class="dur m">0:44</span></div><div class="vi"><b class="o">3.0 visual record</b><span class="m">Showcase with effects</span></div></div>
 <div class="v " data-src="video/green-hat-loop.mp4" role="button" tabindex="0"><div class="vimg"><img loading="lazy" src="img/work-12.jpg" alt="Green hat loop"><span class="pl"></span><span class="dur m">0:18</span></div><div class="vi"><b class="o">Green hat loop</b><span class="m">Motion graphics, QNXK/PICKOUT</span></div></div>
 </div>
@@ -188,25 +193,15 @@ footer{margin-top:50px;border-top:2px solid var(--k);padding:12px 0 30px;display
 
 <script>
 (function(){
-var tiles=[].slice.call(document.querySelectorAll('.t')),btns=document.querySelectorAll('.flt button'),cnt=document.getElementById('cnt');
-var lb=document.getElementById('lb'),li=document.getElementById('li'),lt=document.getElementById('lt'),ld=document.getElementById('ld'),ll=document.getElementById('ll'),cur=-1;
-function vis(){return tiles.filter(function(t){return !t.classList.contains('hide')})}
-btns.forEach(function(b){b.addEventListener('click',function(){
- btns.forEach(function(x){x.classList.remove('on')});b.classList.add('on');var f=b.dataset.f;
- tiles.forEach(function(t){t.classList.toggle('hide',f!=='all'&&t.dataset.c!==f)});
- cnt.textContent=vis().length+' works';});});
-function show(i){var v=vis();if(!v.length)return;cur=(i+v.length)%v.length;var t=v[cur];
- li.src=t.querySelector('img').src;li.alt=t.dataset.t;lt.textContent=t.dataset.t;ld.textContent=t.dataset.d;
- if(t.dataset.l){ll.href=t.dataset.l;ll.hidden=false}else{ll.hidden=true}
- lb.hidden=false;document.body.style.overflow='hidden';}
-function close(){lb.hidden=true;document.body.style.overflow='';}
-tiles.forEach(function(t){t.addEventListener('click',function(){show(vis().indexOf(t))})});
-document.getElementById('lx').onclick=close;
-document.getElementById('lp').onclick=function(){show(cur-1)};
-document.getElementById('ln').onclick=function(){show(cur+1)};
-lb.addEventListener('click',function(e){if(e.target===lb)close()});
-document.addEventListener('keydown',function(e){if(lb.hidden)return;
- if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+var btns=document.querySelectorAll('.flt button'),trks=document.querySelectorAll('.trk'),cnt=document.getElementById('cnt'),cur=document.querySelector('.trk:not([hidden])');
+function upd(){var n=cur.children.length,i=Math.round(cur.scrollLeft/cur.clientWidth)+1;cnt.textContent=String(i).padStart(2,'0')+' / '+String(n).padStart(2,'0');}
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ trks.forEach(function(t){t.hidden=t.dataset.set!==b.dataset.set;if(!t.hidden){cur=t;t.scrollLeft=0}});upd();});});
+trks.forEach(function(t){t.addEventListener('scroll',function(){if(t===cur)upd()},{passive:true})});
+function go(d){var w=cur.clientWidth,max=cur.scrollWidth-w;if(d>0&&cur.scrollLeft>=max-2)cur.scrollTo({left:0,behavior:'smooth'});else if(d<0&&cur.scrollLeft<=2)cur.scrollTo({left:max,behavior:'smooth'});else cur.scrollBy({left:d*w,behavior:'smooth'});}
+document.getElementById('cp').onclick=function(){go(-1)};document.getElementById('cn').onclick=function(){go(1)};
+document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('video'))return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+window.addEventListener('resize',upd);upd();
 })();
 </script>
 <script>
